@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riya Kamboj — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13172A;
+    --ink-soft:#2A2F45;
+    --paper:#F6F4EF;
+    --paper-card:#FFFFFF;
+    --line:#E2DFD5;
+    --amber:#D98F2B;
+    --amber-deep:#8A5A14;
+    --teal:#1D7A6B;
+    --muted:#6B6F80;
+    --radius:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  ::selection{ background:var(--amber); color:#fff; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+  a{ color:inherit; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,239,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:62px; }
+  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.01em; }
+  .navlinks{ display:flex; gap:28px; font-size:14px; font-weight:500; }
+  .navlinks a{ text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:3px; transition:border-color .15s; }
+  .navlinks a:hover{ border-color:var(--amber); }
+  .nav-cta{
+    font-size:13px; font-weight:600; padding:8px 16px;
+    background:var(--ink); color:#fff !important; border-radius:6px;
+    text-decoration:none;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:88px 0 56px; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.06em;
+    color:var(--amber-deep); text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block; }
+  h1{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(34px,5.4vw,56px); line-height:1.04; letter-spacing:-0.02em;
+    max-width:760px;
+  }
+  h1 .accent{ color:var(--amber-deep); }
+  .hero-sub{ margin-top:22px; font-size:18px; color:var(--ink-soft); max-width:600px; }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:7px; font-size:14.5px; font-weight:600;
+    text-decoration:none; border:1px solid var(--ink);
+  }
+  .btn-primary{ background:var(--ink); color:#fff; }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+
+  /* ---------- METRIC STRIP ---------- */
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-top:48px;
+  }
+  .metric{ background:var(--paper-card); padding:20px 18px; }
+  .metric .num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:30px; letter-spacing:-0.01em; }
+  .metric .lab{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:10px; }
+  .section-tag{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); letter-spacing:0.04em; }
+  h2{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:28px; letter-spacing:-0.01em; }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; margin-bottom:18px;
+  }
+  .project-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
+  .finding{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:21px; line-height:1.3;
+    max-width:560px;
+  }
+  .finding .hl{ color:var(--amber-deep); }
+  .proj-name{ font-size:13px; color:var(--muted); margin-top:8px; font-weight:500; }
+  .proj-link{
+    flex-shrink:0; font-size:13px; font-weight:600; text-decoration:none;
+    border:1px solid var(--line); padding:7px 13px; border-radius:6px; color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .proj-link:hover{ border-color:var(--ink); }
+  .proj-desc{ margin-top:14px; font-size:14.5px; color:var(--ink-soft); max-width:680px; }
+  .proj-tags{ display:flex; gap:7px; flex-wrap:wrap; margin-top:16px; }
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:4px 9px;
+    background:var(--paper); border:1px solid var(--line); border-radius:5px; color:var(--ink-soft);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .skill-group h3{
+    font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--amber-deep); margin-bottom:12px;
+  }
+  .skill-list{ display:flex; flex-wrap:wrap; gap:7px; }
+  .skill-pill{
+    font-size:13px; padding:6px 12px; background:var(--paper-card);
+    border:1px solid var(--line); border-radius:20px;
+  }
+
+  /* ---------- TIMELINE / ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:start; }
+  .about-text p{ font-size:15.5px; color:var(--ink-soft); margin-bottom:16px; max-width:520px; }
+  .creds{ border-left:2px solid var(--line); padding-left:20px; }
+  .cred{ margin-bottom:20px; }
+  .cred .when{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); }
+  .cred .what{ font-weight:600; font-size:14.5px; margin-top:2px; }
+  .cred .where{ font-size:13px; color:var(--muted); margin-top:1px; }
+
+  /* ---------- CONTACT ---------- */
+  footer{ padding:64px 0 56px; }
+  .contact-box{
+    background:var(--ink); color:#fff; border-radius:14px; padding:48px 40px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .contact-box h2{ color:#fff; font-size:26px; max-width:380px; }
+  .contact-box .sub{ color:#B9BBC9; font-size:14.5px; margin-top:8px; max-width:380px; }
+  .contact-links{ display:flex; gap:12px; flex-wrap:wrap; }
+  .clink{
+    text-decoration:none; color:#fff; font-size:14px; font-weight:600;
+    border:1px solid #3A3F58; padding:11px 18px; border-radius:7px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .clink.fill{ background:var(--amber); border-color:var(--amber); color:#1A1404; }
+  .foot-note{ text-align:center; font-size:12.5px; color:var(--muted); margin-top:32px; }
+
+  @media (max-width:760px){
+    .metrics{ grid-template-columns:repeat(2,1fr); }
+    .skill-groups{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    .navlinks{ display:none; }
+    .contact-box{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Riya Kamboj</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to data analyst &amp; business analyst roles · India &amp; international</div>
+    <h1>I turn messy datasets into decisions <span class="accent">someone actually acts on.</span></h1>
+    <p class="hero-sub">Third-year B.Tech student building end-to-end analytics — SQL, Python, Tableau and Power BI — with six projects across healthcare, e-commerce, supply chain and risk.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">See the work ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/riya34-k" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="num">6</div><div class="lab">end-to-end projects</div></div>
+      <div class="metric"><div class="num">120K+</div><div class="lab">records analysed</div></div>
+      <div class="metric"><div class="num">4</div><div class="lab">tools — SQL, Python, Tableau, Power BI</div></div>
+      <div class="metric"><div class="num">1</div><div class="lab">live internship, Innobyte Services</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">// selected work</div>
+        <h2>Findings, not just dashboards</h2>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Furniture earned <span class="hl">$741K in sales</span> but only <span class="hl">$18K profit</span> — discounting was quietly killing margin.</div>
+          <div class="proj-name">E-Commerce Sales Analysis · Superstore dataset, 9,994 orders</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/ecommerce-sales-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">Modelled the dataset in SQLite, wrote five business-facing SQL queries, and built a four-panel Tableau dashboard surfacing region, category and sub-category performance — pinpointing Tables alone as a $17.7K loss centre.</p>
+      <div class="proj-tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Tableau</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Patients on <span class="hl">month-to-month plans churn 3×</span> more than annual customers — the retention lever was hiding in contract type.</div>
+          <div class="proj-name">Customer Churn Analysis · 7,043 telecom records</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/customer-churn-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">Compared Random Forest (79.8% accuracy) against Logistic Regression (75.4%) — and recommended the lower-accuracy model in production for its stronger churn recall, since missing a real churner costs more than a false alarm.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">EDA</span><span class="tag">Predictive modelling</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Hospital admissions <span class="hl">jumped 53% in 2020</span>, and a third of all patients still test abnormal — a preventive-care gap hiding in plain sight.</div>
+          <div class="proj-name">Healthcare Analytics · 55,392 patient records, 2019–2024</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/healthcare-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">Cleaned and engineered a length-of-stay metric from raw admission data, then built a six-panel Power BI dashboard tracking billing, admission type, and test outcomes across six conditions and five insurers.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Data wrangling</span><span class="tag">Statistical analysis</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Delivery delays weren't a supplier problem — they were an <span class="hl">inventory gap problem</span>, hiding behind a misleading risk score.</div>
+          <div class="proj-name">Supply Chain Performance &amp; Delay Analysis</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/supply-chain-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">A baseline delay-prediction model came back weak — and that was the finding: delays are multi-variable, not single-cause, which redirected the entire recommendation toward inventory policy over supplier audits.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Tableau</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Built a live alert system that emails residents the moment a quake crosses a <span class="hl">magnitude 5.0 risk threshold</span> in their zone.</div>
+          <div class="proj-name">Earthquake Risk Analysis · real-time seismic API</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/earthquake-risk-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">Beyond analysis, this one ships a working tool — Python's smtplib triggers automated alerts the moment ingested seismic data crosses a risk threshold for a registered zone.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Real-time API</span><span class="tag">Automation</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="finding">Two 2-hour windows — <span class="hl">8–10am and 5–7pm</span> — account for the bulk of urban congestion across every junction studied.</div>
+          <div class="proj-name">Urban Traffic Pattern Analysis</div>
+        </div>
+        <a class="proj-link" href="https://github.com/riya34-k/urban-traffic-analysis" target="_blank" rel="noopener">View repo ↗</a>
+      </div>
+      <p class="proj-desc">Identified the three highest-impact junctions and translated peak-hour findings into a concrete signal-timing recommendation rather than a leaving the analysis purely descriptive.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">// toolkit</div>
+        <h2>What I actually work in</h2>
+      </div>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages &amp; analysis</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">NumPy</span>
+          <span class="skill-pill">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Visualisation &amp; BI</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Tableau</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">Seaborn</span>
+          <span class="skill-pill">Excel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Practice</h3>
+        <div class="skill-list">
+          <span class="skill-pill">EDA</span>
+          <span class="skill-pill">Data wrangling</span>
+          <span class="skill-pill">Statistical analysis</span>
+          <span class="skill-pill">Stakeholder reporting</span>
+          <span class="skill-pill">Git &amp; GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">// background</div>
+        <h2>A bit more context</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a third-year B.Tech student at SRM Institute of Science and Technology, graduating 2027. Most of what's on this page I built outside the classroom — six analytics projects, an internship, and a research paper, all in pursuit of getting genuinely good at turning data into decisions.</p>
+        <p>I'm currently co-authoring a systematic review on quantum computing architectures, which sounds unrelated to data analytics but really isn't — it's the same muscle: take something complex, find the structure in it, and explain it so someone else can act on it.</p>
+        <p>Outside of projects, I care about getting the fundamentals right — clean data, honest numbers, and insights that actually hold up when someone questions them.</p>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <div class="when">Nov 2025</div>
+          <div class="what">Data Analyst Intern, Innobyte Services</div>
+          <div class="where">Amazon sales data · fulfilment &amp; demand analysis</div>
+        </div>
+        <div class="cred">
+          <div class="when">Ongoing</div>
+          <div class="what">Quantum computing research paper</div>
+          <div class="where">Systematic review, co-authored</div>
+        </div>
+        <div class="cred">
+          <div class="when">Certified</div>
+          <div class="what">IBM SkillsBuild — Data Science &amp; Analytics</div>
+          <div class="where">EDA, visualisation, Tableau</div>
+        </div>
+        <div class="cred">
+          <div class="when">Certified</div>
+          <div class="what">Infosys Springboard — Data Science</div>
+          <div class="where">Python, statistics, applied analytics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk about the role.</h2>
+        <div class="sub">Resume and cover letters available on request — happy to tailor either to the position.</div>
+      </div>
+      <div class="contact-links">
+        <a class="clink fill" href="mailto:rk9344@srmist.edu.in">Email me</a>
+        <a class="clink" href="https://www.linkedin.com/in/riya-kamboj-3b450735a" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="clink" href="https://github.com/riya34-k" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="foot-note">Riya Kamboj · Gurugram, India · rk9344@srmist.edu.in</div>
+  </div>
+</footer>
+
+</body>
+</html>
